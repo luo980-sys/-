@@ -1,0 +1,1621 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>妍科美业 - 科技护肤·安心之选</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Microsoft YaHei', 'PingFang SC', sans-serif;
+            background: #f8f5f2;
+            color: #333;
+            line-height: 1.6;
+        }
+
+        .header {
+            background: linear-gradient(135deg, #e8d5d0 0%, #d4a59a 100%);
+            padding: 20px 50px;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            box-shadow: 0 2px 20px rgba(180, 140, 120, 0.2);
+        }
+
+        .header-content {
+            max-width: 1400px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-size: 28px;
+            font-weight: bold;
+            color: #8b5a5a;
+            text-shadow: 1px 1px 2px rgba(255,255,255,0.5);
+        }
+
+        .slogan {
+            font-size: 14px;
+            color: #9e7b7b;
+            margin-top: 5px;
+        }
+
+        .search-box {
+            display: flex;
+            align-items: center;
+            background: white;
+            border-radius: 30px;
+            padding: 8px 20px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+
+        .search-box input {
+            border: none;
+            outline: none;
+            width: 200px;
+            font-size: 14px;
+            padding: 5px;
+        }
+
+        .search-box button {
+            background: #b48c7c;
+            color: white;
+            border: none;
+            padding: 8px 20px;
+            border-radius: 20px;
+            cursor: pointer;
+            transition: background 0.3s;
+        }
+
+        .search-box button:hover {
+            background: #9e7b7b;
+        }
+
+        .hero {
+            background: linear-gradient(135deg, rgba(245, 235, 232, 0.65) 0%, rgba(232, 213, 208, 0.65) 50%, rgba(220, 202, 196, 0.65) 100%),
+                        url('images/封面.png') center/cover no-repeat;
+            padding: 60px 50px;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+            z-index: 0;
+        }
+
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: radial-gradient(circle, rgba(255,255,255,0.3) 0%, transparent 60%);
+            animation: shimmer 15s infinite linear;
+            z-index: -1;
+        }
+
+        @keyframes shimmer {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+
+        .hero h1 {
+            font-size: 48px;
+            color: #8b5a5a;
+            margin-bottom: 15px;
+            position: relative;
+            z-index: 1;
+        }
+
+        .hero p {
+            font-size: 20px;
+            color: #9e7b7b;
+            margin-bottom: 40px;
+            position: relative;
+            z-index: 1;
+        }
+
+        .hero-products {
+            display: flex;
+            justify-content: center;
+            gap: 30px;
+            flex-wrap: wrap;
+            position: relative;
+            z-index: 1;
+        }
+
+        .hero-product {
+            background: white;
+            border-radius: 15px;
+            padding: 15px;
+            width: 220px;
+            box-shadow: 0 10px 30px rgba(139, 90, 90, 0.15);
+            cursor: pointer;
+            transition: transform 0.3s, box-shadow 0.3s;
+        }
+
+        .hero-product:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 40px rgba(139, 90, 90, 0.25);
+        }
+
+        .hero-product img {
+            width: 100%;
+            height: 180px;
+            object-fit: contain;
+            border-radius: 10px;
+            margin-top: 10px;
+        }
+
+        .hero-product h3 {
+            font-size: 16px;
+            color: #5a3a3a;
+            margin-top: 10px;
+        }
+
+        .hero-product .category {
+            font-size: 12px;
+            color: #b48c7c;
+        }
+
+        .hero-product .badge {
+            display: inline-block;
+            padding: 3px 10px;
+            border-radius: 12px;
+            font-size: 11px;
+            margin-bottom: 8px;
+        }
+
+        .badge-hot {
+            background: #ff6b6b;
+            color: white;
+        }
+
+        .badge-new {
+            background: #4ecdc4;
+            color: white;
+        }
+
+        .badge-sale {
+            background: #ffe66d;
+            color: #5a3a3a;
+        }
+
+        .products-section {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 60px 50px;
+        }
+
+        .section-title {
+            text-align: center;
+            font-size: 36px;
+            color: #8b5a5a;
+            margin-bottom: 40px;
+            position: relative;
+        }
+
+        .section-title::after {
+            content: '';
+            display: block;
+            width: 60px;
+            height: 3px;
+            background: #b48c7c;
+            margin: 15px auto 0;
+        }
+
+        .category-list {
+            display: flex;
+            justify-content: center;
+            gap: 15px;
+            margin-bottom: 40px;
+            flex-wrap: wrap;
+        }
+
+        .category-item {
+            padding: 12px 25px;
+            background: white;
+            border-radius: 25px;
+            cursor: pointer;
+            transition: all 0.3s;
+            border: 2px solid transparent;
+            font-size: 15px;
+            color: #666;
+        }
+
+        .category-item:hover {
+            background: #f5ebe8;
+            color: #8b5a5a;
+        }
+
+        .category-item.active {
+            background: #b48c7c;
+            color: white;
+            border-color: #b48c7c;
+        }
+
+        .products-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+            gap: 30px;
+        }
+
+        .product-card {
+            background: white;
+            border-radius: 15px;
+            overflow: hidden;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.08);
+            transition: all 0.3s;
+            cursor: pointer;
+        }
+
+        .product-card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 12px 35px rgba(139, 90, 90, 0.2);
+        }
+
+        .product-image {
+            width: 100%;
+            height: 280px;
+            background: #ffffff;
+            display: flex;
+            align-items: flex-start;
+            justify-content: center;
+            padding-top: 15px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .product-image img {
+            max-width: 100%;
+            max-height: 100%;
+            object-fit: contain;
+        }
+
+        .product-badge {
+            position: absolute;
+            top: 15px;
+            left: 15px;
+            padding: 5px 15px;
+            border-radius: 15px;
+            font-size: 12px;
+            color: white;
+            z-index: 1;
+        }
+
+        .product-info {
+            padding: 20px;
+        }
+
+        .product-category {
+            font-size: 12px;
+            color: #b48c7c;
+            margin-bottom: 8px;
+        }
+
+        .product-name {
+            font-size: 18px;
+            color: #5a3a3a;
+            margin-bottom: 15px;
+            font-weight: 500;
+        }
+
+        .product-bottom {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .product-btn {
+            background: linear-gradient(135deg, #b48c7c 0%, #9e7b7b 100%);
+            color: white;
+            border: none;
+            padding: 10px 25px;
+            border-radius: 20px;
+            cursor: pointer;
+            transition: all 0.3s;
+            font-size: 14px;
+        }
+
+        .product-btn:hover {
+            background: linear-gradient(135deg, #9e7b7b 0%, #8b5a5a 100%);
+            transform: scale(1.05);
+        }
+
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0,0,0,0.7);
+            z-index: 1000;
+            overflow-y: auto;
+        }
+
+        .modal.active {
+            display: block;
+        }
+
+        .modal-content {
+            background: white;
+            max-width: 900px;
+            margin: 50px auto;
+            border-radius: 20px;
+            overflow: hidden;
+            position: relative;
+            animation: modalIn 0.3s ease-out;
+        }
+
+        @keyframes modalIn {
+            from {
+                opacity: 0;
+                transform: translateY(-50px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .modal-close {
+            position: absolute;
+            top: 20px;
+            right: 25px;
+            font-size: 35px;
+            color: #999;
+            cursor: pointer;
+            z-index: 10;
+            line-height: 1;
+            transition: color 0.3s;
+        }
+
+        .modal-close:hover {
+            color: #333;
+        }
+
+        .modal-slider {
+            position: relative;
+            width: 100%;
+            height: 500px;
+            background: #f8f8f8;
+            overflow: hidden;
+        }
+
+        .modal-slider-track {
+            display: flex;
+            height: 100%;
+            transition: transform 0.5s ease;
+        }
+
+        .modal-slide {
+            min-width: 100%;
+            width: 100%;
+            height: 500px;
+            display: flex;
+            align-items: flex-start;
+            justify-content: center;
+            padding-top: 20px;
+            background: #ffffff;
+        }
+
+        .modal-slide img {
+            max-width: 100%;
+            max-height: 100%;
+            object-fit: contain;
+        }
+
+        .slider-nav {
+            position: absolute;
+            top: 50%;
+            transform: translateY(-50%);
+            background: rgba(255,255,255,0.9);
+            border: none;
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            cursor: pointer;
+            font-size: 24px;
+            color: #666;
+            transition: all 0.3s;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+
+        .slider-nav:hover {
+            background: white;
+            color: #b48c7c;
+        }
+
+        .slider-prev {
+            left: 20px;
+        }
+
+        .slider-next {
+            right: 20px;
+        }
+
+        .slider-dots {
+            position: absolute;
+            bottom: 20px;
+            left: 50%;
+            transform: translateX(-50%);
+            display: flex;
+            gap: 10px;
+        }
+
+        .modal-slider-dot {
+            width: 12px;
+            height: 12px;
+            border-radius: 50%;
+            background: rgba(255,255,255,0.5);
+            cursor: pointer;
+            transition: all 0.3s;
+            border: 2px solid white;
+        }
+
+        .modal-slider-dot.active {
+            background: #b48c7c;
+            transform: scale(1.2);
+        }
+
+        .modal-info {
+            padding: 30px;
+        }
+
+        .modal-category {
+            font-size: 14px;
+            color: #b48c7c;
+            margin-bottom: 10px;
+        }
+
+        .modal-title {
+            font-size: 28px;
+            color: #5a3a3a;
+            margin-bottom: 20px;
+        }
+
+        .modal-desc {
+            font-size: 16px;
+            color: #666;
+            line-height: 1.8;
+            margin-bottom: 25px;
+        }
+
+        .modal-features h4 {
+            font-size: 18px;
+            color: #5a3a3a;
+            margin-bottom: 15px;
+        }
+
+        .modal-features ul {
+            list-style: none;
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+
+        .modal-features li {
+            background: #f5ebe8;
+            padding: 8px 18px;
+            border-radius: 20px;
+            font-size: 14px;
+            color: #8b5a5a;
+        }
+
+        .contact-section {
+            background: linear-gradient(135deg, #e8d5d0 0%, #d4a59a 100%);
+            padding: 60px 50px;
+            text-align: center;
+        }
+
+        .contact-content {
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        .contact-section h2 {
+            font-size: 36px;
+            color: #8b5a5a;
+            margin-bottom: 30px;
+        }
+
+        .contact-info {
+            display: flex;
+            justify-content: center;
+            gap: 50px;
+            flex-wrap: wrap;
+        }
+
+        .contact-item {
+            background: white;
+            padding: 25px 40px;
+            border-radius: 15px;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.1);
+        }
+
+        .contact-item h3 {
+            font-size: 18px;
+            color: #8b5a5a;
+            margin-bottom: 10px;
+        }
+
+        .contact-item p {
+            font-size: 16px;
+            color: #666;
+        }
+
+        .footer {
+            background: #5a3a3a;
+            color: white;
+            text-align: center;
+            padding: 30px;
+        }
+
+        .footer p {
+            font-size: 14px;
+            opacity: 0.8;
+        }
+
+        .no-results {
+            text-align: center;
+            padding: 60px;
+            grid-column: 1 / -1;
+        }
+
+        .no-results h3 {
+            font-size: 24px;
+            color: #8b5a5a;
+            margin-bottom: 10px;
+        }
+
+        .no-results p {
+            color: #999;
+        }
+
+        @media (max-width: 768px) {
+            .header {
+                padding: 15px 20px;
+            }
+
+            .header-content {
+                flex-direction: column;
+                gap: 15px;
+            }
+
+            .search-box {
+                width: 100%;
+            }
+
+            .search-box input {
+                width: 100%;
+            }
+
+            .hero {
+                padding: 40px 20px;
+            }
+
+            .hero h1 {
+                font-size: 32px;
+            }
+
+            .hero-products {
+                gap: 15px;
+            }
+
+            .hero-product {
+                width: calc(50% - 10px);
+                max-width: none;
+            }
+
+            .hero-product img {
+                height: 120px;
+            }
+
+            .products-section {
+                padding: 40px 20px;
+            }
+
+            .category-list {
+                gap: 10px;
+            }
+
+            .category-item {
+                padding: 10px 18px;
+                font-size: 14px;
+            }
+
+            .products-grid {
+                grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+                gap: 20px;
+            }
+
+            .modal-content {
+                margin: 20px;
+                max-width: calc(100% - 40px);
+            }
+
+            .modal-slider {
+                height: 300px;
+            }
+
+            .modal-slide {
+                height: 300px;
+            }
+
+            .contact-section {
+                padding: 40px 20px;
+            }
+
+            .contact-info {
+                gap: 20px;
+            }
+
+            .contact-item {
+                width: 100%;
+                max-width: 300px;
+            }
+        }
+
+        .animate-in {
+            animation: fadeInUp 0.6s ease-out forwards;
+            opacity: 0;
+        }
+
+        .delay-1 { animation-delay: 0.1s; }
+        .delay-2 { animation-delay: 0.2s; }
+        .delay-3 { animation-delay: 0.3s; }
+        .delay-4 { animation-delay: 0.4s; }
+
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+    </style>
+</head>
+<body>
+    <header class="header">
+        <div class="header-content">
+            <div>
+                <div class="logo">妍科美业</div>
+                <div class="slogan">科技护肤·安心之选</div>
+            </div>
+            <div class="search-box">
+                <input type="text" id="searchInput" placeholder="搜索产品...">
+                <button onclick="searchProducts()">搜索</button>
+            </div>
+        </div>
+    </header>
+
+    <section class="hero">
+        <h1>妍科美业</h1>
+        <p>科技护肤·安心之选</p>
+        <div class="hero-products" id="heroProducts"></div>
+    </section>
+
+    <section class="products-section" id="products">
+        <h2 class="section-title">产品展示</h2>
+        <div class="category-list">
+            <div class="category-item active" onclick="filterProducts('all', this)">
+                <span>全部</span> 产品
+            </div>
+            <div class="category-item" onclick="filterProducts('水光', this)">
+                <span>水光</span> 
+            </div>
+            <div class="category-item" onclick="filterProducts('面膜', this)">
+                <span>面膜</span> 
+            </div>
+            <div class="category-item" onclick="filterProducts('护肤', this)">
+                <span>护肤</span> 
+            </div>
+            <div class="category-item" onclick="filterProducts('仪器', this)">
+                <span>仪器</span> 
+            </div>
+            <div class="category-item" onclick="filterProducts('其他', this)">
+                <span>其他</span> 
+            </div>
+        </div>
+        <div class="products-grid" id="productsGrid"></div>
+    </section>
+
+    <section class="contact-section">
+        <div class="contact-content">
+            <h2>联系我们</h2>
+            <div class="contact-info">
+                <div class="contact-item">
+                    <h3>电话</h3>
+                    <p>欢迎来电咨询：______________</p>
+                </div>
+                <div class="contact-item">
+                    <h3>营业时间</h3>
+                    <p>周一至周六 9:00-21:00</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <footer class="footer">
+        <p>妍科美业 - 科技护肤安心之选</p>
+    </footer>
+
+    <div class="modal" id="productModal">
+        <div class="modal-content">
+            <span class="modal-close" onclick="closeModal()">x</span>
+            <div class="modal-slider">
+                <div class="modal-slider-track" id="modalSliderTrack"></div>
+                <button class="slider-nav slider-prev" onclick="prevSlide()"><</button>
+                <button class="slider-nav slider-next" onclick="nextSlide()">></button>
+                <div class="slider-dots" id="modalSliderDots"></div>
+            </div>
+            <div class="modal-info">
+                <div class="modal-category" id="modalCategory"></div>
+                <h2 class="modal-title" id="modalTitle"></h2>
+                <div class="modal-price" id="modalPrice"></div>
+                <p class="modal-desc" id="modalDesc"></p>
+                <div class="modal-features">
+                    <h4>产品特点</h4>
+                    <ul id="modalFeatures"></ul>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        const products = [
+            {
+                id: 0,
+                name: "理肤澜屏障特护水光液",
+                category: "水光",
+                images: [
+                    "images/水光/理肤澜屏障特护水光液1.jpg",
+                    "images/水光/理肤澜屏障特护水光液2.jpg",
+                    "images/水光/理肤澜屏障特护水光液3.jpg",
+                    "images/水光/理肤澜屏障特护水光液4.jpg",
+                    "images/水光/理肤澜屏障特护水光液5.jpg",
+                    "images/水光/理肤澜屏障特护水光液6.jpg"
+                ],
+                badge: "hot",
+                badgeText: "热销",
+                desc: "专为敏感肌设计的屏障特护水光液，深层补水的同时修护肌肤屏障，让肌肤焕发健康光泽。",
+                features: ["屏障修护", "深层补水", "敏感肌肤适用", "长效保湿"]
+            },
+            {
+                id: 1,
+                name: "玑医生重组Ⅲ型人源化胶原蛋白水光",
+                category: "水光",
+                images: [
+                    "images/水光/玑医生重组Ⅲ型人源化胶原蛋白水光1.jpg",
+                    "images/水光/玑医生重组Ⅲ型人源化胶原蛋白水光2.jpg",
+                    "images/水光/玑医生重组Ⅲ型人源化胶原蛋白水光3.jpg",
+                    "images/水光/玑医生重组Ⅲ型人源化胶原蛋白水光4.jpg",
+                    "images/水光/玑医生重组Ⅲ型人源化胶原蛋白水光5.jpg",
+                    "images/水光/玑医生重组Ⅲ型人源化胶原蛋白水光6.jpg"
+                ],
+                badge: "new",
+                badgeText: "新品",
+                desc: "重组Ⅲ型人源化胶原蛋白水光，与人体胶原蛋白高度相似，更易吸收，效果显著。",
+                features: ["人源化胶原蛋白", "高度相似", "易吸收", "深层修护"]
+            },
+            {
+                id: 3,
+                name: "理肤澜去颈纹水光",
+                category: "水光",
+                images: [
+                    "images/水光/理肤澜去颈纹水光1.jpg",
+                    "images/水光/理肤澜去颈纹水光2.jpg",
+                    "images/水光/理肤澜去颈纹水光3.jpg",
+                    "images/水光/理肤澜去颈纹水光4.jpg",
+                    "images/水光/理肤澜去颈纹水光5.jpg",
+                    "images/水光/理肤澜去颈纹水光6.jpg"
+                ],
+                badge: null,
+                badgeText: "",
+                desc: "专门针对颈部细纹设计的水光产品，深层滋养颈部肌肤，恢复颈部年轻态。",
+                features: ["颈部护理", "去颈纹", "深层滋养", "恢复弹性"]
+            },
+            {
+                id: 4,
+                name: "理肤澜眼周去皱水光",
+                category: "水光",
+                images: [
+                    "images/水光/理肤澜眼周去皱水光1.jpg",
+                    "images/水光/理肤澜眼周去皱水光2.jpg",
+                    "images/水光/理肤澜眼周去皱水光3.jpg",
+                    "images/水光/理肤澜眼周去皱水光4.jpg",
+                    "images/水光/理肤澜眼周去皱水光5.jpg",
+                    "images/水光/理肤澜眼周去皱水光6.jpg"
+                ],
+                badge: "new",
+                badgeText: "新品",
+                desc: "专为眼周敏感肌肤设计的去皱水光，淡化鱼尾纹和眼周细纹。",
+                features: ["眼周护理", "去皱抗衰", "淡化细纹", "敏感肌肤适用"]
+            },
+            {
+                id: 5,
+                name: "理肤澜胶原水光弹",
+                category: "水光",
+                images: [
+                    "images/水光/理肤澜胶原水光弹1.jpg",
+                    "images/水光/理肤澜胶原水光弹2.jpg",
+                    "images/水光/理肤澜胶原水光弹3.jpg",
+                    "images/水光/理肤澜胶原水光弹4.jpg",
+                    "images/水光/理肤澜胶原水光弹5.jpg",
+                    "images/水光/理肤澜胶原水光弹6.jpg"
+                ],
+                badge: "sale",
+                badgeText: "特惠",
+                desc: "富含胶原蛋白的水光弹，深层滋养肌肤，提升肌肤弹性，减少细纹。",
+                features: ["胶原蛋白", "深层滋养", "提升弹性", "减少细纹"]
+            },
+            {
+                id: 6,
+                name: "理肤澜小棕瓶VC靓肤水光液",
+                category: "水光",
+                images: [
+                    "images/水光/理肤澜小棕瓶VC靓肤水光液1.jpg",
+                    "images/水光/理肤澜小棕瓶VC靓肤水光液2.jpg",
+                    "images/水光/理肤澜小棕瓶VC靓肤水光液3.jpg",
+                    "images/水光/理肤澜小棕瓶VC靓肤水光液4.jpg",
+                    "images/水光/理肤澜小棕瓶VC靓肤水光液5.jpg",
+                    "images/水光/理肤澜小棕瓶VC靓肤水光液6.jpg"
+                ],
+                badge: "hot",
+                badgeText: "热销",
+                desc: "高浓度VC靓肤水光液，提亮肤色，淡化色斑，让肌肤焕发自然光泽。",
+                features: ["VC靓肤", "提亮肤色", "淡化色斑", "自然光泽"]
+            },
+            {
+                id: 7,
+                name: "理肤澜羊胎素童颜提升水光液",
+                category: "水光",
+                images: [
+                    "images/水光/理肤澜羊胎素童颜提升水光液1.jpg",
+                    "images/水光/理肤澜羊胎素童颜提升水光液2.jpg",
+                    "images/水光/理肤澜羊胎素童颜提升水光液3.jpg",
+                    "images/水光/理肤澜羊胎素童颜提升水光液4.jpg",
+                    "images/水光/理肤澜羊胎素童颜提升水光液5.jpg",
+                    "images/水光/理肤澜羊胎素童颜提升水光液6.jpg"
+                ],
+                badge: "sale",
+                badgeText: "特惠",
+                desc: "羊胎素童颜提升水光液，逆龄抗衰，让肌肤重现年轻态。",
+                features: ["羊胎素", "逆龄抗衰", "童颜提升", "重现年轻"]
+            },
+            {
+                id: 8,
+                name: "理肤澜美白净斑素",
+                category: "水光",
+                images: [
+                    "images/水光/理肤澜美白净斑素1.jpg",
+                    "images/水光/理肤澜美白净斑素2.jpg",
+                    "images/水光/理肤澜美白净斑素3.jpg",
+                    "images/水光/理肤澜美白净斑素4.jpg",
+                    "images/水光/理肤澜美白净斑素5.jpg",
+                    "images/水光/理肤澜美白净斑素6.jpg"
+                ],
+                badge: "new",
+                badgeText: "新品",
+                desc: "高效美白配方，抑制黑色素生成，淡化色斑，让肌肤重现亮白透亮。",
+                features: ["高效美白", "淡化色斑", "抑制黑色素", "亮白透亮"]
+            },
+            {
+                id: 9,
+                name: "玑医生医用冷敷贴",
+                category: "面膜",
+                images: [
+                    "images/面膜/玑医生医用冷敷贴1.jpg",
+                    "images/面膜/玑医生医用冷敷贴2.jpg",
+                    "images/面膜/玑医生医用冷敷贴3.jpg",
+                    "images/面膜/玑医生医用冷敷贴4.jpg",
+                    "images/面膜/玑医生医用冷敷贴5.jpg",
+                    "images/面膜/玑医生医用冷敷贴6.jpg"
+                ],
+                badge: "hot",
+                badgeText: "热销",
+                desc: "医用级冷敷贴，适用于激光术后、敏感肌肤的舒缓修护。",
+                features: ["医用级", "术后修护", "舒缓敏感", "冷敷镇静"]
+            },
+            {
+                id: 10,
+                name: "理肤澜医用面膜",
+                category: "面膜",
+                images: [
+                    "images/面膜/理肤澜医用面膜1.jpg",
+                    "images/面膜/理肤澜医用面膜2.jpg",
+                    "images/面膜/理肤澜医用面膜3.jpg",
+                    "images/面膜/理肤澜医用面膜4.jpg",
+                    "images/面膜/理肤澜医用面膜5.jpg",
+                    "images/面膜/理肤澜医用面膜6.jpg"
+                ],
+                badge: null,
+                badgeText: "",
+                desc: "高品质医用面膜，深层补水的同时修护受损肌肤，适合日常护理。",
+                features: ["深层补水", "修护受损", "日常护理", "品质保证"]
+            },
+            {
+                id: 11,
+                name: "理肤澜二类面膜",
+                category: "面膜",
+                images: [
+                    "images/面膜/理肤澜二类面膜1.jpg",
+                    "images/面膜/理肤澜二类面膜2.jpg",
+                    "images/面膜/理肤澜二类面膜3.jpg",
+                    "images/面膜/理肤澜二类面膜4.jpg",
+                    "images/面膜/理肤澜二类面膜5.jpg",
+                    "images/面膜/理肤澜二类面膜6.jpg"
+                ],
+                badge: "sale",
+                badgeText: "特惠",
+                desc: "二类医疗器械认证面膜，品质更有保障，效果更显著。",
+                features: ["二类医疗器械", "品质保障", "效果显著", "安全可靠"]
+            },
+            {
+                id: 12,
+                name: "理肤澜玻尿酸补水面膜",
+                category: "面膜",
+                images: [
+                    "images/面膜/理肤澜玻尿酸补水面膜1.jpg",
+                    "images/面膜/理肤澜玻尿酸补水面膜2.jpg",
+                    "images/面膜/理肤澜玻尿酸补水面膜3.jpg",
+                    "images/面膜/理肤澜玻尿酸补水面膜4.jpg",
+                    "images/面膜/理肤澜玻尿酸补水面膜5.jpg",
+                    "images/面膜/理肤澜玻尿酸补水面膜6.jpg"
+                ],
+                badge: "hot",
+                badgeText: "热销",
+                desc: "高浓度玻尿酸补水面膜，深层补水锁水，令肌肤水润饱满。",
+                features: ["玻尿酸", "深层补水", "锁水保湿", "水润饱满"]
+            },
+            {
+                id: 13,
+                name: "理肤澜贻贝蛋白面膜",
+                category: "面膜",
+                images: [
+                    "images/面膜/理肤澜贻贝蛋白面膜1.jpg",
+                    "images/面膜/理肤澜贻贝蛋白面膜2.jpg",
+                    "images/面膜/理肤澜贻贝蛋白面膜3.jpg",
+                    "images/面膜/理肤澜贻贝蛋白面膜4.jpg",
+                    "images/面膜/理肤澜贻贝蛋白面膜5.jpg",
+                    "images/面膜/理肤澜贻贝蛋白面膜6.jpg"
+                ],
+                badge: "new",
+                badgeText: "新品",
+                desc: "贻贝蛋白面膜，富含海洋修复成分，深层修护肌肤屏障。",
+                features: ["贻贝蛋白", "海洋修复", "深层修护", "屏障保护"]
+            },
+            {
+                id: 14,
+                name: "理肤澜樱花保湿面膜",
+                category: "面膜",
+                images: [
+                    "images/面膜/理肤澜樱花保湿面膜1.jpg",
+                    "images/面膜/理肤澜樱花保湿面膜2.jpg",
+                    "images/面膜/理肤澜樱花保湿面膜3.jpg",
+                    "images/面膜/理肤澜樱花保湿面膜4.jpg",
+                    "images/面膜/理肤澜樱花保湿面膜5.jpg",
+                    "images/面膜/理肤澜樱花保湿面膜6.jpg"
+                ],
+                badge: null,
+                badgeText: "",
+                desc: "樱花精华保湿面膜，浪漫护肤体验，让肌肤如樱花般粉嫩。",
+                features: ["樱花精华", "浪漫护肤", "粉嫩肌肤", "保湿滋养"]
+            },
+            {
+                id: 15,
+                name: "理肤澜高光屏障面膜",
+                category: "面膜",
+                images: [
+                    "images/面膜/理肤澜高光屏障面膜1.jpg",
+                    "images/面膜/理肤澜高光屏障面膜2.jpg",
+                    "images/面膜/理肤澜高光屏障面膜3.jpg",
+                    "images/面膜/理肤澜高光屏障面膜4.jpg",
+                    "images/面膜/理肤澜高光屏障面膜5.jpg",
+                    "images/面膜/理肤澜高光屏障面膜6.jpg"
+                ],
+                badge: "sale",
+                badgeText: "特惠",
+                desc: "高光屏障面膜，提亮肌肤的同时修护屏障，内外兼修。",
+                features: ["高光提亮", "屏障修护", "内外兼修", "双重功效"]
+            },
+            {
+                id: 16,
+                name: "理肤澜熬夜清洁黑膜",
+                category: "面膜",
+                images: [
+                    "images/面膜/理肤澜熬夜清洁黑膜1.jpg",
+                    "images/面膜/理肤澜熬夜清洁黑膜2.jpg",
+                    "images/面膜/理肤澜熬夜清洁黑膜3.jpg",
+                    "images/面膜/理肤澜熬夜清洁黑膜4.jpg",
+                    "images/面膜/理肤澜熬夜清洁黑膜5.jpg",
+                    "images/面膜/理肤澜熬夜清洁黑膜6.jpg"
+                ],
+                badge: "new",
+                badgeText: "新品",
+                desc: "熬夜急救清洁黑膜，深层清洁毛孔，去除熬夜残留，让肌肤呼吸。",
+                features: ["熬夜急救", "深层清洁", "去毛孔污垢", "醒肤焕活"]
+            },
+            {
+                id: 17,
+                name: "理肤澜紧致面膜",
+                category: "面膜",
+                images: [
+                    "images/面膜/理肤澜紧致面膜1.jpg",
+                    "images/面膜/理肤澜紧致面膜2.jpg",
+                    "images/面膜/理肤澜紧致面膜3.jpg",
+                    "images/面膜/理肤澜紧致面膜4.jpg",
+                    "images/面膜/理肤澜紧致面膜5.jpg",
+                    "images/面膜/理肤澜紧致面膜6.jpg"
+                ],
+                badge: "hot",
+                badgeText: "热销",
+                desc: "紧致提升面膜，提升面部轮廓，减少松弛，重塑V脸。",
+                features: ["紧致提升", "轮廓塑形", "减少松弛", "V脸打造"]
+            },
+            {
+                id: 18,
+                name: "理肤澜焕颜美白面膜",
+                category: "面膜",
+                images: [
+                    "images/面膜/理肤澜焕颜美白面膜1.jpg",
+                    "images/面膜/理肤澜焕颜美白面膜2.jpg",
+                    "images/面膜/理肤澜焕颜美白面膜3.jpg",
+                    "images/面膜/理肤澜焕颜美白面膜4.jpg",
+                    "images/面膜/理肤澜焕颜美白面膜5.jpg",
+                    "images/面膜/理肤澜焕颜美白面膜6.jpg"
+                ],
+                badge: null,
+                badgeText: "",
+                desc: "焕颜美白面膜，淡化黑色素，让肌肤由内而外透亮美白。",
+                features: ["焕颜美白", "淡化黑色素", "透亮肌肤", "由内而外"]
+            },
+            {
+                id: 19,
+                name: "理肤澜透明质酸钠系列护肤品",
+                category: "护肤",
+                images: [
+                    "images/护肤/理肤澜透明质酸钠系列护肤品1.jpg",
+                    "images/护肤/理肤澜透明质酸钠系列护肤品2.jpg",
+                    "images/护肤/理肤澜透明质酸钠系列护肤品3.jpg",
+                    "images/护肤/理肤澜透明质酸钠系列护肤品4.jpg",
+                    "images/护肤/理肤澜透明质酸钠系列护肤品5.jpg",
+                    "images/护肤/理肤澜透明质酸钠系列护肤品6.jpg"
+                ],
+                badge: "hot",
+                badgeText: "热销",
+                desc: "系列护肤品，深层补水锁水，改善肌肤干燥问题，令肌肤水润有光泽。",
+                features: ["深层补水", "锁水保湿", "改善干燥", "水润光泽"]
+            },
+            {
+                id: 20,
+                name: "理肤澜医用喷雾",
+                category: "护肤",
+                images: [
+                    "images/护肤/理肤澜医用喷雾1.jpg",
+                    "images/护肤/理肤澜医用喷雾2.jpg",
+                    "images/护肤/理肤澜医用喷雾3.jpg",
+                    "images/护肤/理肤澜医用喷雾4.jpg",
+                    "images/护肤/理肤澜医用喷雾5.jpg",
+                    "images/护肤/理肤澜医用喷雾6.jpg"
+                ],
+                badge: null,
+                badgeText: "",
+                desc: "医用级喷雾，随时随地为肌肤补水舒缓，方便携带。",
+                features: ["医用级", "随时补水", "舒缓肌肤", "便携设计"]
+            },
+            {
+                id: 21,
+                name: "理肤澜多效舒缓冻干粉",
+                category: "护肤",
+                images: [
+                    "images/护肤/理肤澜多效舒缓冻干粉1.jpg",
+                    "images/护肤/理肤澜多效舒缓冻干粉2.jpg",
+                    "images/护肤/理肤澜多效舒缓冻干粉3.jpg",
+                    "images/护肤/理肤澜多效舒缓冻干粉4.jpg",
+                    "images/护肤/理肤澜多效舒缓冻干粉5.jpg",
+                    "images/护肤/理肤澜多效舒缓冻干粉6.jpg"
+                ],
+                badge: "sale",
+                badgeText: "特惠",
+                desc: "多效合一冻干粉，深层修护肌肤，改善多种肌肤问题。",
+                features: ["多效合一", "深层修护", "改善问题", "高活性"]
+            },
+            {
+                id: 22,
+                name: "理肤澜祛斑套盒",
+                category: "护肤",
+                images: [
+                    "images/护肤/理肤澜祛斑套盒1.jpg",
+                    "images/护肤/理肤澜祛斑套盒2.jpg",
+                    "images/护肤/理肤澜祛斑套盒3.jpg",
+                    "images/护肤/理肤澜祛斑套盒4.jpg",
+                    "images/护肤/理肤澜祛斑套盒5.jpg",
+                    "images/护肤/理肤澜祛斑套盒6.jpg"
+                ],
+                badge: "hot",
+                badgeText: "热销",
+                desc: "专业祛斑套盒，内服外用相结合，全方位淡化色斑。",
+                features: ["专业祛斑", "内服外用", "全方位淡斑", "套盒组合"]
+            },
+            {
+                id: 23,
+                name: "玑医生重组胶原蛋白喷雾",
+                category: "护肤",
+                images: [
+                    "images/护肤/玑医生重组胶原蛋白喷雾1.jpg",
+                    "images/护肤/玑医生重组胶原蛋白喷雾2.jpg",
+                    "images/护肤/玑医生重组胶原蛋白喷雾3.jpg",
+                    "images/护肤/玑医生重组胶原蛋白喷雾4.jpg",
+                    "images/护肤/玑医生重组胶原蛋白喷雾5.jpg",
+                    "images/护肤/玑医生重组胶原蛋白喷雾6.jpg"
+                ],
+                badge: "new",
+                badgeText: "新品",
+                desc: "重组胶原蛋白喷雾，为肌肤补充胶原蛋白，提升肌肤弹性。",
+                features: ["胶原蛋白", "补充弹性", "提升紧致", "喷雾设计"]
+            },
+            {
+                id: 24,
+                name: "肌底平衡护肤套盒",
+                category: "护肤",
+                images: [
+                    "images/护肤/肌底平衡护肤套盒1.jpg",
+                    "images/护肤/肌底平衡护肤套盒2.jpg",
+                    "images/护肤/肌底平衡护肤套盒3.jpg",
+                    "images/护肤/肌底平衡护肤套盒4.jpg",
+                    "images/护肤/肌底平衡护肤套盒5.jpg",
+                    "images/护肤/肌底平衡护肤套盒6.jpg"
+                ],
+                badge: null,
+                badgeText: "",
+                desc: "平衡肌肤底层的护肤套盒，调节肌肤水油平衡，令肌肤健康稳定。",
+                features: ["肌底护理", "水油平衡", "调节稳定", "套盒完整"]
+            },
+            {
+                id: 25,
+                name: "肌源赋活护肤套盒",
+                category: "护肤",
+                images: [
+                    "images/护肤/肌源赋活护肤套盒1.jpg",
+                    "images/护肤/肌源赋活护肤套盒2.jpg",
+                    "images/护肤/肌源赋活护肤套盒3.jpg",
+                    "images/护肤/肌源赋活护肤套盒4.jpg",
+                    "images/护肤/肌源赋活护肤套盒5.jpg",
+                    "images/护肤/肌源赋活护肤套盒6.jpg"
+                ],
+                badge: "new",
+                badgeText: "新品",
+                desc: "肌源赋活护肤套盒，激活肌肤源动力，从根源改善肌肤状态。",
+                features: ["肌源赋活", "激活动力", "根源改善", "焕活新生"]
+            },
+            {
+                id: 26,
+                name: "德国荣耀810脱毛仪",
+                category: "仪器",
+                images: [
+                    "images/仪器/德国荣耀810脱毛仪1.jpg",
+                    "images/仪器/德国荣耀810脱毛仪2.jpg",
+                    "images/仪器/德国荣耀810脱毛仪3.jpg",
+                    "images/仪器/德国荣耀810脱毛仪4.jpg",
+                    "images/仪器/德国荣耀810脱毛仪5.jpg",
+                    "images/仪器/德国荣耀810脱毛仪6.jpg"
+                ],
+                badge: "hot",
+                badgeText: "热销",
+                desc: "德国进口810nm半导体激光脱毛仪，永久脱毛，安全无痛。",
+                features: ["德国进口", "810nm激光", "永久脱毛", "安全无痛"]
+            },
+            {
+                id: 27,
+                name: "韩国810plus全身无痛脱毛仪",
+                category: "仪器",
+                images: [
+                    "images/仪器/韩国810plus全身无痛脱毛仪1.jpg",
+                    "images/仪器/韩国810plus全身无痛脱毛仪2.jpg",
+                    "images/仪器/韩国810plus全身无痛脱毛仪3.jpg",
+                    "images/仪器/韩国810plus全身无痛脱毛仪4.jpg",
+                    "images/仪器/韩国810plus全身无痛脱毛仪5.jpg",
+                    "images/仪器/韩国810plus全身无痛脱毛仪6.jpg"
+                ],
+                badge: "new",
+                badgeText: "新品",
+                desc: "韩国进口810plus脱毛仪，配合无创洗眉功能，一机多用，是美容院的赚钱利器。",
+                features: ["韩国进口", "无痛脱毛", "无创洗眉", "一机多用"]
+            },
+            {
+                id: 28,
+                name: "黑天鹅810脱毛仪",
+                category: "仪器",
+                images: [
+                    "images/仪器/黑天鹅810脱毛仪1.jpg",
+                    "images/仪器/黑天鹅810脱毛仪2.jpg",
+                    "images/仪器/黑天鹅810脱毛仪3.jpg",
+                    "images/仪器/黑天鹅810脱毛仪4.jpg",
+                    "images/仪器/黑天鹅810脱毛仪5.jpg",
+                    "images/仪器/黑天鹅810脱毛仪6.jpg"
+                ],
+                badge: "sale",
+                badgeText: "特惠",
+                desc: "高端黑天鹅810脱毛仪，优雅设计，高效脱毛，适合高端美容院。",
+                features: ["高端设计", "高效脱毛", "优雅外观", "适用高端"]
+            },
+            {
+                id: 29,
+                name: "黑金刚手提式无创洗眉机",
+                category: "仪器",
+                images: [
+                    "images/仪器/黑金刚手提式无创洗眉机1.jpg",
+                    "images/仪器/黑金刚手提式无创洗眉机2.jpg",
+                    "images/仪器/黑金刚手提式无创洗眉机3.jpg",
+                    "images/仪器/黑金刚手提式无创洗眉机4.jpg",
+                    "images/仪器/黑金刚手提式无创洗眉机5.jpg",
+                    "images/仪器/黑金刚手提式无创洗眉机6.jpg"
+                ],
+                badge: null,
+                badgeText: "",
+                desc: "便携式无创洗眉机，温和洗眉不留疤，操作简单方便。",
+                features: ["便携设计", "无创洗眉", "温和不伤", "操作简单"]
+            },
+            {
+                id: 30,
+                name: "11代璀璨行李箱",
+                category: "仪器",
+                images: [
+                    "images/仪器/11代璀璨行李箱1.jpg",
+                    "images/仪器/11代璀璨行李箱2.jpg",
+                    "images/仪器/11代璀璨行李箱3.jpg",
+                    "images/仪器/11代璀璨行李箱4.jpg",
+                    "images/仪器/11代璀璨行李箱5.jpg",
+                    "images/仪器/11代璀璨行李箱6.jpg"
+                ],
+                badge: "new",
+                badgeText: "新品",
+                desc: "第11代璀璨系列，功能全面升级，是美容院的镇店之宝。",
+                features: ["功能升级", "全面护理", "镇店之宝", "第11代"]
+            },
+            {
+                id: 31,
+                name: "理肤澜蓝藻海绵微针",
+                category: "其他",
+                images: [
+                    "images/其他/理肤澜蓝藻海绵微针1.jpg",
+                    "images/其他/理肤澜蓝藻海绵微针2.jpg",
+                    "images/其他/理肤澜蓝藻海绵微针3.jpg",
+                    "images/其他/理肤澜蓝藻海绵微针4.jpg",
+                    "images/其他/理肤澜蓝藻海绵微针5.jpg",
+                    "images/其他/理肤澜蓝藻海绵微针6.jpg"
+                ],
+                badge: "hot",
+                badgeText: "热销",
+                desc: "蓝藻海绵微针技术，促进产品吸收，提升护肤效果。",
+                features: ["微针技术", "促进吸收", "蓝藻成分", "护肤增效"]
+            },
+            {
+                id: 32,
+                name: "理肤澜祛痘组合",
+                category: "其他",
+                images: [
+                    "images/其他/理肤澜祛痘组合1.jpg",
+                    "images/其他/理肤澜祛痘组合2.jpg",
+                    "images/其他/理肤澜祛痘组合3.jpg",
+                    "images/其他/理肤澜祛痘组合4.jpg",
+                    "images/其他/理肤澜祛痘组合5.jpg",
+                    "images/其他/理肤澜祛痘组合6.jpg"
+                ],
+                badge: null,
+                badgeText: "",
+                desc: "专业祛痘组合，针对痘痘肌肤设计，快速祛痘不留痕。",
+                features: ["专业祛痘", "快速见效", "不留疤痕", "组合护理"]
+            },
+            {
+                id: 33,
+                name: "身体美白膜",
+                category: "其他",
+                images: [
+                    "images/其他/身体美白膜1.jpg",
+                    "images/其他/身体美白膜2.jpg",
+                    "images/其他/身体美白膜3.jpg",
+                    "images/其他/身体美白膜4.jpg",
+                    "images/其他/身体美白膜5.jpg",
+                    "images/其他/身体美白膜2.jpg"
+                ],
+                badge: "sale",
+                badgeText: "特惠",
+                desc: "身体专用的美白面膜，全面提亮身体肌肤，令全身美白如雪。",
+                features: ["全身美白", "提亮肌肤", "方便使用", "显著效果"]
+            },
+            {
+                id: 34,
+                name: "康妆育发液",
+                category: "其他",
+                images: [
+                    "images/其他/康妆育发液1.jpg",
+                    "images/其他/康妆育发液2.jpg",
+                    "images/其他/康妆育发液3.jpg",
+                    "images/其他/康妆育发液4.jpg",
+                    "images/其他/康妆育发液5.jpg",
+                    "images/其他/康妆育发液6.jpg"
+                ],
+                badge: "new",
+                badgeText: "新品",
+                desc: "专业育发液，促进头发生长，减少脱发，令头发更加浓密。",
+                features: ["促进生长", "减少脱发", "头发浓密", "专业护理"]
+            },
+            {
+                id: 35,
+                name: "玑医生祛疤膏",
+                category: "其他",
+                images: [
+                    "images/其他/玑医生祛疤膏1.jpg",
+                    "images/其他/玑医生祛疤膏2.jpg",
+                    "images/其他/玑医生祛疤膏3.jpg",
+                    "images/其他/玑医生祛疤膏4.jpg",
+                    "images/其他/玑医生祛疤膏5.jpg",
+                    "images/其他/玑医生祛疤膏6.jpg"
+                ],
+                badge: null,
+                badgeText: "",
+                desc: "专业祛疤膏，淡化各类疤痕，让肌肤恢复光滑细腻。",
+                features: ["专业祛疤", "淡化疤痕", "光滑肌肤", "多效修复"]
+            },
+            {
+                id: 36,
+                name: "玑医生私密凝胶",
+                category: "其他",
+                images: [
+                    "images/其他/玑医生私密凝胶1.jpg",
+                    "images/其他/玑医生私密凝胶2.jpg",
+                    "images/其他/玑医生私密凝胶3.jpg",
+                    "images/其他/玑医生私密凝胶4.jpg",
+                    "images/其他/玑医生私密凝胶5.jpg",
+                    "images/其他/玑医生私密凝胶6.jpg"
+                ],
+                badge: "hot",
+                badgeText: "热销",
+                desc: "私密部位护理凝胶，温和护理，令私密肌肤健康舒适。",
+                features: ["私密护理", "温和配方", "健康舒适", "专业护理"]
+            },
+            {
+                id: 37,
+                name: "玑医生重组Ⅲ型人源化胶原贴",
+                category: "面膜",
+                images: [
+                    "images/面膜/玑医生重组Ⅲ型人源化胶原贴1.jpg",
+                    "images/面膜/玑医生重组Ⅲ型人源化胶原贴2.jpg",
+                    "images/面膜/理肤澜医用面膜1.jpg",
+                    "images/面膜/理肤澜医用面膜2.jpg",
+                    "images/面膜/理肤澜医用面膜3.jpg",
+                    "images/面膜/理肤澜医用面膜4.jpg"
+                ],
+                badge: "new",
+                badgeText: "新品",
+                desc: "采用重组Ⅲ型人源化胶原蛋白，与人体胶原蛋白高度相似，更易吸收。",
+                features: ["人源化胶原蛋白", "高度相似", "易吸收", "深层修护"]
+            },
+            {
+                id: 38,
+                name: "软膜粉",
+                category: "面膜",
+                images: [
+                    "images/面膜/软膜粉1.jpg",
+                    "images/面膜/软膜粉2.jpg",
+                    "images/面膜/软膜粉3.jpg",
+                    "images/面膜/软膜粉4.jpg",
+                    "images/面膜/软膜粉5.jpg",
+                    "images/面膜/软膜粉6.jpg"
+                ],
+                badge: null,
+                badgeText: "",
+                desc: "专业软膜粉，可配合各种精华使用，打造专属护肤体验。",
+                features: ["专业软膜", "自由搭配", "专属护肤", "DIY面膜"]
+            }
+        ];
+
+        let currentSlide = 0;
+        let currentProductImages = [];
+
+        function renderHeroProducts() {
+            const heroContainer = document.getElementById('heroProducts');
+            const heroProducts = products.slice(0, 4);
+            
+            heroContainer.innerHTML = heroProducts.map(product => {
+                let badgeHtml = '';
+                if (product.badge) {
+                    badgeHtml = '<span class="badge badge-' + product.badge + '">' + product.badgeText + '</span>';
+                }
+                return '<div class="hero-product animate-in delay-' + (product.id + 1) + '" onclick="openProductModal(' + product.id + ')">' + 
+                    badgeHtml + 
+                    '<img src="' + product.images[0] + '" alt="' + product.name + '">' +
+                    '<div class="category">' + product.category + '</div>' +
+                    '<h3>' + product.name + '</h3></div>';
+            }).join('');
+        }
+
+        function renderProducts(productList) {
+            const grid = document.getElementById('productsGrid');
+            
+            if (productList.length === 0) {
+                grid.innerHTML = '<div class="no-results"><h3>未找到相关产品</h3><p>请尝试其他关键词或分类</p></div>';
+                return;
+            }
+
+            grid.innerHTML = productList.map(product => {
+                let badgeHtml = '';
+                if (product.badge) {
+                    badgeHtml = '<span class="product-badge badge-' + product.badge + '">' + product.badgeText + '</span>';
+                }
+                return '<div class="product-card" onclick="openProductModal(' + product.id + ')">' +
+                    '<div class="product-image">' + badgeHtml + 
+                    '<img src="' + product.images[0] + '" alt="' + product.name + '"></div>' +
+                    '<div class="product-info"><div class="product-category">' + product.category + '</div>' +
+                    '<h3 class="product-name">' + product.name + '</h3>' +
+                    '<div class="product-bottom"><button class="product-btn">查看详情</button></div></div></div>';
+            }).join('');
+        }
+
+        function filterProducts(category, element) {
+            document.querySelectorAll('.category-item').forEach(function(item) {
+                item.classList.remove('active');
+            });
+            element.classList.add('active');
+
+            if (category === 'all') {
+                renderProducts(products);
+            } else {
+                const filtered = products.filter(function(p) { return p.category === category; });
+                renderProducts(filtered);
+            }
+        }
+
+        function searchProducts() {
+            const query = document.getElementById('searchInput').value.trim();
+            
+            if (!query) {
+                renderProducts(products);
+                return;
+            }
+
+            const filtered = products.filter(function(p) { 
+                return p.name.includes(query) || p.category.includes(query);
+            });
+            renderProducts(filtered);
+            
+            document.querySelectorAll('.category-item').forEach(function(item) {
+                item.classList.remove('active');
+            });
+            
+            setTimeout(function() {
+                const productsSection = document.getElementById('products');
+                if (productsSection) {
+                    const headerHeight = document.querySelector('.header').offsetHeight;
+                    const targetPosition = productsSection.offsetTop - headerHeight - 20;
+                    window.scrollTo({ top: targetPosition, behavior: 'smooth' });
+                }
+            }, 100);
+        }
+
+        function initSlider(images) {
+            currentProductImages = images;
+            currentSlide = 0;
+            
+            const track = document.getElementById('modalSliderTrack');
+            const dots = document.getElementById('modalSliderDots');
+            
+            track.innerHTML = images.map(function(img) { 
+                return '<div class="modal-slide"><img src="' + img + '" alt="产品图片"></div>';
+            }).join('');
+            
+            dots.innerHTML = images.map(function(_, index) { 
+                return '<div class="modal-slider-dot ' + (index === 0 ? 'active' : '') + '" onclick="goToSlide(' + index + ')"></div>';
+            }).join('');
+            
+            updateSlider();
+        }
+
+        function updateSlider() {
+            const track = document.getElementById('modalSliderTrack');
+            if (!track) return;
+            
+            const slideWidth = track.parentElement.offsetWidth;
+            track.style.transform = 'translateX(-' + (currentSlide * slideWidth) + 'px)';
+            
+            document.querySelectorAll('.modal-slider-dot').forEach(function(dot, index) {
+                dot.classList.toggle('active', index === currentSlide);
+            });
+        }
+
+        function prevSlide() {
+            const images = currentProductImages;
+            currentSlide = (currentSlide - 1 + images.length) % images.length;
+            updateSlider();
+        }
+
+        function nextSlide() {
+            const images = currentProductImages;
+            currentSlide = (currentSlide + 1) % images.length;
+            updateSlider();
+        }
+
+        function goToSlide(index) {
+            currentSlide = index;
+            updateSlider();
+        }
+
+        function openProductModal(id) {
+            const product = products.find(function(p) { return p.id === id; });
+            if (!product) return;
+
+            initSlider(product.images);
+            
+            document.getElementById('modalCategory').textContent = product.category;
+            document.getElementById('modalTitle').textContent = product.name;
+            document.getElementById('modalPrice').innerHTML = '';
+            document.getElementById('modalDesc').textContent = product.desc || '';
+            
+            if (product.features) {
+                document.getElementById('modalFeatures').innerHTML = product.features.map(function(f) { 
+                    return '<li>' + f + '</li>';
+                }).join('');
+            } else {
+                document.getElementById('modalFeatures').innerHTML = '';
+            }
+
+            document.getElementById('productModal').classList.add('active');
+            document.body.style.overflow = 'hidden';
+        }
+
+        function closeModal() {
+            document.getElementById('productModal').classList.remove('active');
+            document.body.style.overflow = '';
+        }
+
+        document.getElementById('productModal').addEventListener('click', function(e) {
+            if (e.target === this) {
+                closeModal();
+            }
+        });
+
+        document.addEventListener('keydown', function(e) {
+            if (e.key === 'Escape') {
+                closeModal();
+            }
+            if (e.key === 'ArrowLeft') {
+                prevSlide();
+            }
+            if (e.key === 'ArrowRight') {
+                nextSlide();
+            }
+        });
+
+        window.addEventListener('resize', function() {
+            updateSlider();
+        });
+
+        document.getElementById('searchInput').addEventListener('keyup', function(e) {
+            if (e.key === 'Enter') {
+                searchProducts();
+            }
+        });
+
+        document.addEventListener('DOMContentLoaded', function() {
+            renderHeroProducts();
+            renderProducts(products);
+        });
+    </script>
+</body>
+</html>
