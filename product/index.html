@@ -411,6 +411,112 @@
             max-width: 100%;
             max-height: 100%;
             object-fit: contain;
+            cursor: zoom-in;
+        }
+
+        .image-zoom-modal {
+            display: none;
+            position: fixed;
+            z-index: 10000;
+                       left: 0;
+            top: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0, 0, 0, 0.9);
+            cursor: zoom-out;
+        }
+
+        .image-zoom-content {
+            margin: auto;
+            display: block;
+            max-width: 90%;
+            max-height: 90%;
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            cursor: default;
+        }
+
+        .image-zoom-close {
+            position: absolute;
+            top: 20px;
+            right: 35px;
+            color: #fff;
+            font-size: 40px;
+            font-weight: bold;
+            cursor: pointer;
+            z-index: 10001;
+        }
+
+        .image-zoom-slider {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .image-zoom-slide {
+            display: none;
+            width: 100%;
+            height: 100%;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .image-zoom-slide.active {
+            display: flex;
+        }
+
+        .image-zoom-slide img {
+            max-width: 90%;
+            max-height: 90%;
+            object-fit: contain;
+        }
+
+        .zoom-slider-nav {
+            position: absolute;
+            top: 50%;
+            transform: translateY(-50%);
+            background: rgba(255,255,255,0.3);
+            border: none;
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            cursor: pointer;
+            font-size: 28px;
+            color: #fff;
+            transition: all 0.3s;
+            z-index: 10002;
+        }
+
+        .zoom-slider-nav:hover {
+            background: rgba(255,255,255,0.5);
+        }
+
+        .zoom-slider-prev {
+            left: 20px;
+        }
+
+        .zoom-slider-next {
+            right: 20px;
+        }
+
+        .zoom-slider-indicator {
+            position: absolute;
+            bottom: 30px;
+            left: 50%;
+            transform: translateX(-50%);
+            color: #fff;
+            font-size: 18px;
+            background: rgba(0,0,0,0.5);
+            padding: 8px 20px;
+            border-radius: 20px;
+            z-index: 10002;
         }
 
         .slider-nav {
@@ -665,6 +771,26 @@
                 width: 100%;
                 max-width: 300px;
             }
+
+            .float-icon {
+                right: 15px;
+                bottom: 20%;
+            }
+
+            .float-icon-inner {
+                width: 45px;
+                height: 45px;
+            }
+
+            .float-tooltip {
+                right: 55px;
+                padding: 10px 14px;
+            }
+
+            .float-tooltip.show {
+                opacity: 1;
+                visibility: visible;
+            }
         }
 
         .animate-in {
@@ -686,6 +812,73 @@
                 opacity: 1;
                 transform: translateY(0);
             }
+        }
+
+        .float-icon {
+            position: fixed;
+            right: 20px;
+            bottom: 30%;
+            z-index: 9999;
+        }
+
+        .float-icon-inner {
+            width: 50px;
+            height: 50px;
+            background: #8b5a5a;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+            transition: all 0.3s ease;
+            position: relative;
+        }
+
+        .float-icon-inner:hover {
+            background: #9e7b7b;
+            transform: scale(1.1);
+        }
+
+        .float-icon-symbol {
+            font-size: 24px;
+        }
+
+        .float-tooltip {
+            position: absolute;
+            right: 60px;
+            top: 50%;
+            transform: translateY(-50%);
+            background: #fff;
+            padding: 12px 18px;
+            border-radius: 8px;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.15);
+            white-space: nowrap;
+            opacity: 0;
+            visibility: hidden;
+            transition: all 0.3s ease;
+        }
+
+        .float-tooltip::after {
+            content: '';
+            position: absolute;
+            right: -8px;
+            top: 50%;
+            transform: translateY(-50%);
+            border-width: 8px 0 8px 8px;
+            border-style: solid;
+            border-color: transparent transparent transparent #fff;
+        }
+
+        .float-tooltip p {
+            margin: 0;
+            color: #333;
+            font-size: 14px;
+        }
+
+        .float-tooltip.show {
+            opacity: 1;
+            visibility: visible;
         }
     </style>
 </head>
@@ -739,8 +932,8 @@
             <h2>联系我们</h2>
             <div class="contact-info">
                 <div class="contact-item">
-                    <h3>电话</h3>
-                    <p>欢迎来电咨询：______________</p>
+                    <h3>联系方式</h3>
+                    <p>+v:z466692</p>
                 </div>
                 <div class="contact-item">
                     <h3>营业时间</h3>
@@ -753,6 +946,15 @@
     <footer class="footer">
         <p>妍科美业 - 科技护肤安心之选</p>
     </footer>
+
+    <div class="float-icon" id="floatIcon">
+        <div class="float-icon-inner">
+            <span class="float-icon-symbol">💬</span>
+            <div class="float-tooltip" id="floatTooltip">
+                <p>如有需要，+v：z466692</p>
+            </div>
+        </div>
+    </div>
 
     <div class="modal" id="productModal">
         <div class="modal-content">
@@ -773,6 +975,15 @@
                     <ul id="modalFeatures"></ul>
                 </div>
             </div>
+        </div>
+    </div>
+
+    <div class="image-zoom-modal" id="imageZoomModal" onclick="closeImageZoom()">
+        <span class="image-zoom-close">&times;</span>
+        <div class="image-zoom-slider" id="imageZoomSlider" onclick="event.stopPropagation()">
+            <button class="zoom-slider-nav zoom-slider-prev" onclick="prevZoomImage()"><</button>
+            <button class="zoom-slider-nav zoom-slider-next" onclick="nextZoomImage()">></button>
+            <div class="zoom-slider-indicator" id="zoomIndicator"></div>
         </div>
     </div>
 
@@ -1517,7 +1728,7 @@
             const dots = document.getElementById('modalSliderDots');
             
             track.innerHTML = images.map(function(img) { 
-                return '<div class="modal-slide"><img src="' + img + '" alt="产品图片"></div>';
+                return '<div class="modal-slide"><img src="' + img + '" alt="产品图片" onclick="openImageZoom(this.src)"></div>';
             }).join('');
             
             dots.innerHTML = images.map(function(_, index) { 
@@ -1579,6 +1790,66 @@
             document.body.style.overflow = 'hidden';
         }
 
+        let zoomImages = [];
+        let zoomCurrentIndex = 0;
+
+        function openImageZoom(src) {
+            const productModal = document.getElementById('productModal');
+            const slides = productModal.querySelectorAll('.modal-slide img');
+            zoomImages = Array.from(slides).map(img => img.src);
+            zoomCurrentIndex = zoomImages.indexOf(src);
+            if (zoomCurrentIndex === -1) zoomCurrentIndex = 0;
+            
+            renderZoomSlides();
+            updateZoomIndicator();
+            document.getElementById('imageZoomModal').style.display = 'block';
+            document.body.style.overflow = 'hidden';
+        }
+
+        function renderZoomSlides() {
+            const slider = document.getElementById('imageZoomSlider');
+            let slidesHtml = '';
+            zoomImages.forEach(function(img, index) {
+                slidesHtml += '<div class="image-zoom-slide ' + (index === zoomCurrentIndex ? 'active' : '') + '">' +
+                    '<img src="' + img + '" alt="产品图片"></div>';
+            });
+            slider.innerHTML = '<button class="zoom-slider-nav zoom-slider-prev" onclick="prevZoomImage()"><</button>' +
+                '<button class="zoom-slider-nav zoom-slider-next" onclick="nextZoomImage()">></button>' +
+                '<div class="zoom-slider-indicator" id="zoomIndicator"></div>' +
+                slidesHtml;
+        }
+
+        function updateZoomIndicator() {
+            const indicator = document.getElementById('zoomIndicator');
+            if (indicator) {
+                indicator.textContent = (zoomCurrentIndex + 1) + '/' + zoomImages.length;
+            }
+        }
+
+        function prevZoomImage() {
+            zoomCurrentIndex = (zoomCurrentIndex - 1 + zoomImages.length) % zoomImages.length;
+            showZoomSlide(zoomCurrentIndex);
+        }
+
+        function nextZoomImage() {
+            zoomCurrentIndex = (zoomCurrentIndex + 1) % zoomImages.length;
+            showZoomSlide(zoomCurrentIndex);
+        }
+
+        function showZoomSlide(index) {
+            const slides = document.querySelectorAll('.image-zoom-slide');
+            slides.forEach(function(slide, i) {
+                slide.classList.toggle('active', i === index);
+            });
+            zoomCurrentIndex = index;
+            updateZoomIndicator();
+        }
+
+        function closeImageZoom() {
+            document.getElementById('imageZoomModal').style.display = 'none';
+            document.body.style.overflow = '';
+        }
+
         function closeModal() {
             document.getElementById('productModal').classList.remove('active');
             document.body.style.overflow = '';
@@ -1593,12 +1864,22 @@
         document.addEventListener('keydown', function(e) {
             if (e.key === 'Escape') {
                 closeModal();
+                closeImageZoom();
             }
-            if (e.key === 'ArrowLeft') {
-                prevSlide();
-            }
-            if (e.key === 'ArrowRight') {
-                nextSlide();
+            if (document.getElementById('imageZoomModal').style.display === 'block') {
+                if (e.key === 'ArrowLeft') {
+                    prevZoomImage();
+                }
+                if (e.key === 'ArrowRight') {
+                    nextZoomImage();
+                }
+            } else {
+                if (e.key === 'ArrowLeft') {
+                    prevSlide();
+                }
+                if (e.key === 'ArrowRight') {
+                    nextSlide();
+                }
             }
         });
 
@@ -1615,6 +1896,29 @@
         document.addEventListener('DOMContentLoaded', function() {
             renderHeroProducts();
             renderProducts(products);
+
+            const floatIcon = document.getElementById('floatIcon');
+            const floatTooltip = document.getElementById('floatTooltip');
+            
+            floatIcon.addEventListener('click', function(e) {
+                e.stopPropagation();
+                if (floatTooltip.classList.contains('show')) {
+                    floatTooltip.classList.remove('show');
+                } else {
+                    floatTooltip.classList.add('show');
+                    if (window.innerWidth <= 768) {
+                        setTimeout(function() {
+                            floatTooltip.classList.remove('show');
+                        }, 3000);
+                    }
+                }
+            });
+
+            document.addEventListener('click', function(e) {
+                if (!floatIcon.contains(e.target) && window.innerWidth <= 768) {
+                    floatTooltip.classList.remove('show');
+                }
+            });
         });
     </script>
 </body>
